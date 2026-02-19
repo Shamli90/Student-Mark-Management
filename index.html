@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Student Mark System</title>
+</head>
+<body>
+
+<h2>Add Student Marks</h2>
+
+<input type="text" id="name" placeholder="Name"><br><br>
+<input type="number" id="tamil" placeholder="Tamil"><br><br>
+<input type="number" id="english" placeholder="English"><br><br>
+<input type="number" id="maths" placeholder="Maths"><br><br>
+<input type="number" id="science" placeholder="Science"><br><br>
+<input type="number" id="social" placeholder="Social"><br><br>
+
+<button onclick="addStudent()">Add Student</button>
+
+<h2>Student List</h2>
+<button onclick="viewStudents()">View Students</button>
+
+<ul id="list"></ul>
+
+<script>
+function addStudent() {
+    fetch('http://localhost:3000/add', {
+        method: 'POST',
+        headers: {'Content-Type': 'application/json'},
+        body: JSON.stringify({
+            name: document.getElementById('name').value,
+            tamil: parseInt(document.getElementById('tamil').value),
+            english: parseInt(document.getElementById('english').value),
+            maths: parseInt(document.getElementById('maths').value),
+            science: parseInt(document.getElementById('science').value),
+            social: parseInt(document.getElementById('social').value)
+        })
+    })
+    .then(res => res.text())
+    .then(data => alert(data));
+}
+
+function viewStudents() {
+    fetch('http://localhost:3000/view')
+    .then(res => res.json())
+    .then(data => {
+        let list = document.getElementById('list');
+        list.innerHTML = "";
+        data.forEach(st => {
+            list.innerHTML += 
+            `<li>${st.id} - ${st.name} - Total: ${st.total} - Grade: ${st.grade}</li>`;
+        });
+    });
+}
+</script>
+
+</body>
+</html>
